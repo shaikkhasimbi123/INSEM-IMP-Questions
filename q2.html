@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4ff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .count-box {
+            background: #dcedff;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Attendance Tracker</h2>
+
+        <div id="studentList"></div>
+
+        <div class="count-box">
+            Present Students: <span id="count">0</span>
+        </div>
+    </div>
+
+<script>
+    const students = [
+        { id: 1, name: "Alice" },
+        { id: 2, name: "Bob" },
+        { id: 3, name: "Charlie" },
+        { id: 4, name: "David" },
+    ];
+
+    const studentList = document.getElementById("studentList");
+    const countDisplay = document.getElementById("count");
+
+    // Render the student list with checkboxes
+    function loadStudents() {
+        students.forEach(student => {
+            const div = document.createElement("div");
+            div.className = "student-item";
+
+            div.innerHTML = `
+                <span>${student.name}</span>
+                <input type="checkbox" class="presentCheckbox">
+            `;
+
+            studentList.appendChild(div);
+        });
+    }
+
+    // Count present students
+    function updateCount() {
+        const checkboxes = document.querySelectorAll(".presentCheckbox");
+        let count = 0;
+
+        checkboxes.forEach(cb => {
+            if (cb.checked) count++;
+        });
+
+        countDisplay.textContent = count;
+    }
+
+    // Load the students
+    loadStudents();
+
+    // Attach event listener for checkboxes
+    studentList.addEventListener("change", updateCount);
+
+</script>
+
+</body>
+</html>

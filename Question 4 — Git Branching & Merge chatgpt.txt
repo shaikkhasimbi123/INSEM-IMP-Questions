@@ -1,0 +1,33 @@
+Question 4 — Git Branching & Merge Conflict Resolution
+
+Goal: Create two branches that modify the same function, merge and resolve conflict.
+
+Commands & steps:# Start from main (or master)
+git checkout -b feature1
+# modify App.js (e.g. change function greet() to return 'Hi from feature1')
+git add App.js
+git commit -m "feature1: change greet text"
+
+
+# switch and create feature2
+git checkout main
+git checkout -b feature2
+# modify same function in App.js to return 'Hello from feature2'
+git add App.js
+git commit -m "feature2: change greet text"
+
+
+# now merge both into main
+git checkout main
+git merge feature1 # should apply feature1 commit
+git merge feature2 # conflict occurs because same lines changed
+
+
+# Resolve conflict:
+# open App.js, look for <<<<<<< HEAD / ======= / >>>>>>> feature2 markers,
+# edit to desired combined result, e.g. return 'Combined greeting' or choose one.
+
+
+# after editing
+git add App.js
+git commit -m "Resolve conflict between feature1 and feature2: choose combined greeting"Explanation: Conflicts appear when both branches modify the same lines. Edit file to remove conflict markers, test, then git add and git commit to finish merge.

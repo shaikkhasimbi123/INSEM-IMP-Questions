@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Card</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef4ff;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        width: 300px;
+        border-radius: 10px;
+        box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .card h3 {
+        margin: 0;
+        font-size: 24px;
+        color: #333;
+    }
+
+    .card p {
+        font-size: 16px;
+        color: #555;
+        margin-top: 5px;
+    }
+
+    .card .bio {
+        margin-top: 10px;
+        font-style: italic;
+        color: #444;
+    }
+</style>
+
+</head>
+<body>
+
+<div id="userCard" class="card"></div>
+
+<script>
+    // Simulating "props" like React
+    const userProps = {
+        name: "John Doe",
+        age: 22,
+        bio: "A passionate learner who loves coding and building new things."
+    };
+
+    function renderUserCard(props) {
+        const card = document.getElementById("userCard");
+
+        card.innerHTML = `
+            <h3>${props.name}</h3>
+            <p>Age: ${props.age}</p>
+            <p class="bio">${props.bio}</p>
+        `;
+    }
+
+    // Render the card
+    renderUserCard(userProps);
+</script>
+
+</body>
+</html>

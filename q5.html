@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f4ff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #999;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            background: #f0faff;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Weather App</h2>
+
+        <input type="text" id="cityInput" placeholder="Enter city name">
+        <button onclick="getWeather()">Get Weather</button>
+
+        <div id="errorMsg" class="error"></div>
+
+        <div id="resultBox" class="result">
+            <h3 id="cityName"></h3>
+            <p><strong>Temperature:</strong> <span id="temp"></span>°C</p>
+            <p><strong>Humidity:</strong> <span id="humidity"></span>%</p>
+            <p><strong>Condition:</strong> <span id="condition"></span></p>
+        </div>
+    </div>
+
+
+<script>
+    async function getWeather() {
+        const city = document.getElementById("cityInput").value;
+        const errorBox = document.getElementById("errorMsg");
+        const resultBox = document.getElementById("resultBox");
+
+        if (city.trim() === "") {
+            errorBox.textContent = "Please enter a city name!";
+            resultBox.style.display = "none";
+            return;
+        }
+
+        errorBox.textContent = "";
+        resultBox.style.display = "none";
+
+        const API_KEY = "YOUR_API_KEY"; // Replace with your OpenWeatherMap key
+        const URL = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`;
+
+        try {
+            const response = await fetch(URL);
+
+            if (!response.ok) {
+                throw new Error("City not found");
+            }
+
+            const data = await response.json();
+
+            document.getElementById("cityName").textContent = data.name;
+            document.getElementById("temp").textContent = data.main.temp;
+            document.getElementById("humidity").textContent = data.main.humidity;
+            document.getElementById("condition").textContent = data.weather[0].main;
+
+            resultBox.style.display = "block";
+
+        } catch (err) {
+            errorBox.textContent = err.message;
+        }
+    }
+</script>
+
+</body>
+</html>

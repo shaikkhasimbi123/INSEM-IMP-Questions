@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Responsive Student Info Component</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fafafa;
+    color: #333;
+  }
+  #studentInfo {
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    padding: 20px;
+    gap: 20px;
+  }
+  /* Default vertical layout */
+  #studentInfo.vertical {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Horizontal layout for larger screens */
+  #studentInfo.horizontal {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+  }
+  .label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #555;
+  }
+  .value {
+    font-size: 1.1em;
+  }
+</style>
+</head>
+<body>
+
+<div id="studentInfo" class="vertical">
+  <div class="field">
+    <div class="label">Name:</div>
+    <div class="value" id="name">John Doe</div>
+  </div>
+  <div class="field">
+    <div class="label">Age:</div>
+    <div class="value" id="age">22</div>
+  </div>
+  <div class="field">
+    <div class="label">Major:</div>
+    <div class="value" id="major">Computer Science</div>
+  </div>
+  <div class="field">
+    <div class="label">Email:</div>
+    <div class="value" id="email">john.doe@example.com</div>
+  </div>
+</div>
+
+<script>
+  const studentInfo = document.getElementById('studentInfo');
+
+  function updateLayout() {
+    if (window.innerWidth > 768) {
+      studentInfo.classList.remove('vertical');
+      studentInfo.classList.add('horizontal');
+    } else {
+      studentInfo.classList.remove('horizontal');
+      studentInfo.classList.add('vertical');
+    }
+  }
+
+  window.addEventListener('resize', updateLayout);
+  // Initialize layout on page load
+  updateLayout();
+</script>
+
+</body>
+</html>

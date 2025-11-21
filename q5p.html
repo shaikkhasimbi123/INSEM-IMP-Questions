@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      background-color: #f4f7f8;
+      color: #333;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    form {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      width: 70%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      border: none;
+      background-color: #007BFF;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #weatherResult {
+      background-color: white;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    #error {
+      color: red;
+      text-align: center;
+      margin-top: 15px;
+    }
+    .weather-data {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Weather App</h2>
+
+<form id="weatherForm">
+  <input type="text" id="cityInput" placeholder="Enter city name" required />
+  <button type="submit">Get Weather</button>
+</form>
+
+<div id="weatherResult" style="display:none;">
+  <div class="weather-data" id="temp"></div>
+  <div class="weather-data" id="humidity"></div>
+  <div class="weather-data" id="condition"></div>
+</div>
+
+<div id="error"></div>
+
+<script>
+  const apiKey = 'YOUR_OPENWEATHERMAP_API_KEY'; // Replace with your OpenWeatherMap API key
+
+  const form = document.getElementById('weatherForm');
+  const cityInput = document.getElementById('cityInput');
+  const weatherResult = document.getElementById('weatherResult');
+  const tempDiv = document.getElementById('temp');
+  const humidityDiv = document.getElementById('humidity');
+  const conditionDiv = document.getElementById('condition');
+  const errorDiv = document.getElementById('error');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const city = cityInput.value.trim();
+    if (city) {
+      fetchWeather(city);
+    }
+  });
+
+  function fetchWeather(city) {
+    errorDiv.textContent = '';
+    weatherResult.style.display = 'none';
+
+    fetch(
+      `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`
+    )
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.cod === 200) {
+          tempDiv.textContent = `Temperature: ${data.main.temp} °C`;
+          humidityDiv.textContent = `Humidity: ${data.main.humidity} %`;
+          conditionDiv.textContent = `Condition: ${data.weather[0].main}`;
+          weatherResult.style.display = 'block';
+        } else {
+          errorDiv.textContent = data.message || 'City not found';
+        }
+      })
+      .catch(() => {
+        errorDiv.textContent = 'Failed to fetch weather data';
+      });
+  }
+</script>
+
+</body>
+</html>

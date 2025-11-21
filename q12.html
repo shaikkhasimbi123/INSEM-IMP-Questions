@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>/studentform</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef4ff;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 350px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: auto;
+        box-shadow: 0px 3px 10px rgba(0,0,0,0.15);
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 6px;
+        border: 1px solid #aaa;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Form</h2>
+
+    <form onsubmit="submitForm(event)">
+        
+        <input type="text" id="name" placeholder="Enter Name" required>
+
+        <input type="number" id="age" placeholder="Enter Age" required>
+
+        <input type="text" id="className" placeholder="Enter Class" required>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+function submitForm(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const className = document.getElementById("className").value;
+
+    alert(
+        "Submitted Data:\n" +
+        "Name: " + name + "\n" +
+        "Age: " + age + "\n" +
+        "Class: " + className
+    );
+}
+</script>
+
+</body>
+</html>

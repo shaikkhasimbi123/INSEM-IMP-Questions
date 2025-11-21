@@ -1,0 +1,125 @@
+Question 9 – Demonstrating Core Git Commands
+You are part of a development team working on a student portal project.
+Perform the following steps in a local Git repository:
+Initialize a Git repository.
+Add files to staging.
+Commit changes with a message.
+Create a branch feature-login.
+Make a small change in app.js and commit in the branch.
+Switch back to main.
+Change style.css and commit.
+Merge feature-login into main.
+Handle merge conflicts.
+Use git diff to view changes.
+Undo changes using git reset and git checkout.
+Tag the latest commit as v1.0.
+
+Here is a step-by-step guide demonstrating the core Git commands to perform the requested tasks in a local repository for the student portal project:
+
+1. Initialize a Git repository
+bash
+git init
+2. Add files to staging area
+Assuming your project files are app.js and style.css:
+
+bash
+git add app.js style.css
+3. Commit changes with a message
+bash
+git commit -m "Initial commit with app.js and style.css"
+4. Create a branch feature-login
+bash
+git branch feature-login
+5. Switch to the branch feature-login
+bash
+git checkout feature-login
+6. Make a small change in app.js and commit
+Edit app.js (e.g., add a console log or feature code).
+
+Add and commit:
+
+bash
+git add app.js
+git commit -m "Add login feature implementation in app.js"
+7. Switch back to main branch
+bash
+git checkout main
+8. Change style.css and commit
+Edit style.css (change styles, colors, layouts etc.).
+
+Add and commit:
+
+bash
+git add style.css
+git commit -m "Update styles in style.css"
+9. Merge feature-login into main
+bash
+git merge feature-login
+If merge conflicts arise (e.g., in app.js), Git will mark conflicted files. Edit the conflicted files manually to resolve conflicts.
+
+10. Handle merge conflicts
+Open conflicted files and fix conflicts by choosing or combining changes.
+
+After resolution:
+
+bash
+git add <conflicted-file>
+git commit -m "Resolved merge conflicts between main and feature-login"
+11. View changes using git diff
+To see unstaged changes:
+
+bash
+git diff
+To see staged changes:
+
+bash
+git diff --staged
+12. Undo changes using git reset and git checkout
+To unstage changes (keep them in working directory):
+
+bash
+git reset <file>
+To discard changes in working directory (restore last committed version):
+
+bash
+git checkout -- <file>
+13. Tag the latest commit as v1.0
+bash
+git tag v1.0
+Optionally, push tags to remote:
+
+bash
+git push origin v1.0
+
+Summary Commands Script (for quick reference):
+bash
+git init
+git add app.js style.css
+git commit -m "Initial commit with app.js and style.css"
+git branch feature-login
+git checkout feature-login
+# Edit app.js
+git add app.js
+git commit -m "Add login feature implementation in app.js"
+git checkout main
+# Edit style.css
+git add style.css
+git commit -m "Update styles in style.css"
+git merge feature-login
+# Resolve conflicts if any, then:
+git add <conflicted-file>
+git commit -m "Resolved merge conflicts between main and feature-login"
+git diff             # to see unstaged changes
+git diff --staged   # to see staged changes
+git reset <file>    # unstage changes
+git checkout -- <file>  # discard local changes
+git tag v1.0
+git push origin v1.0    # if pushing to remote
+This workflow covers the basics of initializing, branching, committing, merging with conflicts, viewing differences, resetting changes, and tagging. Let me know if you want examples of the conflict markers or detailed resolutions!
+
+
+
+
+
+
+

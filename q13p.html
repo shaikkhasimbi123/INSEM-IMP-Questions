@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Click Event Example</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef4ff;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .btn {
+        padding: 12px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #0056b3;
+    }
+
+    #message {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #222;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+    <h2>Click Event Demo</h2>
+
+    <button class="btn" onclick="handleClick()">Click Me</button>
+
+    <p id="message"></p>
+
+<script>
+    function handleClick() {
+        document.getElementById("message").textContent = "Button was clicked!";
+    }
+</script>
+
+</body>
+</html>
